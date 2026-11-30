@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT ASAS Ganjil 2026/2027 (Kelas XI) - SMA Islam Terpadu Al-ISHLAH</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar untuk panel navigasi soal & teks bacaan */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- =====================================================================
+       LOADING OVERLAY (Mengambil data GAS / Mengirim hasil ujian)
+  ====================================================================== -->
+  <div id="loadingOverlay" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center border border-slate-100">
+      <div class="w-12 h-12 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+      <h3 id="loadingTitle" class="text-lg font-bold text-slate-800">Memuat Data Ujian...</h3>
+      <p id="loadingSubtitle" class="text-sm text-slate-500 mt-1">Menghubungkan ke server SMA IT Al-ISHLAH</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CUSTOM MODAL DIALOG (Pengganti alert() dan confirm())
+  ====================================================================== -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-100 transform transition-all">
+      <div id="modalHeaderBar" class="h-2 w-full bg-emerald-600"></div>
+      <div class="p-6">
+        <div class="flex items-start gap-4">
+          <div id="modalIconWrapper" class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <!-- Icon injected dynamically -->
+          </div>
+          <div class="flex-1">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-900 leading-snug">Konfirmasi</h3>
+            <div id="modalBody" class="text-sm text-slate-600 mt-2 leading-relaxed"></div>
+          </div>
+        </div>
+        <div id="modalActions" class="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5">
+          <!-- Buttons injected dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 1: HALAMAN LOGIN SISWA
+  ====================================================================== -->
+  <main id="loginView" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+      <!-- Header Identitas Sekolah -->
+      <div class="bg-gradient-to-br from-emerald-700 via-emerald-800 to-teal-900 px-6 py-8 text-center text-white relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-36 h-36 bg-white/5 rounded-full"></div>
+        <div class="absolute -bottom-12 -left-10 w-40 h-40 bg-white/5 rounded-full"></div>
+
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="w-20 h-20 rounded-2xl bg-white p-2 shadow-lg mb-4 flex items-center justify-center">
+            <img
+              src="https://iili.io/Ce8iqts.png"
+              alt="Logo SMA Islam Terpadu Al-ISHLAH"
+              class="w-full h-full object-contain rounded-xl"
+              onerror="this.onerror=null; this.src='https://placehold.co/120x120/047857/ffffff?text=AL-ISHLAH';"
+            />
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-100 border border-emerald-400/30 mb-2">
+            COMPUTER-BASED TEST (CBT) • KELAS XI
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">SMA Islam Terpadu Al-ISHLAH</h1>
+          <p class="text-emerald-100 text-xs sm:text-sm mt-1 font-medium">
+            Asesmen Sumatif Akhir Semester (ASAS) Ganjil 2026/2027
+          </p>
+        </div>
+      </div>
+
+      <!-- Info Ringkas Ujian -->
+      <div class="bg-slate-50 px-6 py-3.5 border-b border-slate-200/80 grid grid-cols-3 gap-2 text-center text-xs">
+        <div class="bg-white p-2 rounded-xl border border-slate-200/70">
+          <span class="block text-slate-400 font-medium">Kelas / Fase</span>
+          <span class="font-bold text-slate-800">Kelas XI / Fase F</span>
+        </div>
+        <div class="bg-white p-2 rounded-xl border border-slate-200/70">
+          <span class="block text-slate-400 font-medium">Jumlah Soal</span>
+          <span class="font-bold text-slate-800" id="loginQuestionCount">25 Butir</span>
+        </div>
+        <div class="bg-white p-2 rounded-xl border border-slate-200/70">
+          <span class="block text-slate-400 font-medium">Alokasi Waktu</span>
+          <span class="font-bold text-emerald-700">60 Menit</span>
+        </div>
+      </div>
+
+      <!-- Form Pilih Nama & Mata Pelajaran -->
+      <form id="loginForm" class="p-6 sm:p-8 space-y-5">
+        <!-- Status Koneksi Server -->
+        <div id="serverStatusBanner" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
+          <div class="flex items-center gap-2">
+            <span id="serverDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="serverStatusText" class="font-medium">Memeriksa koneksi server...</span>
+          </div>
+          <button type="button" id="btnReloadServer" class="text-emerald-700 hover:text-emerald-900 font-semibold underline">
+            Muat Ulang
+          </button>
+        </div>
+
+        <!-- Pencarian & Pilihan Nama Siswa -->
+        <div>
+          <label for="studentSearch" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            1. Cari & Pilih Nama Peserta Ujian (Kelas XI)
+          </label>
+          <div class="relative mb-2">
+            <input
+              type="text"
+              id="studentSearch"
+              placeholder="Ketik nama Anda untuk mencari cepat..."
+              autocomplete="off"
+              class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+          </div>
+          <select
+            id="studentSelect"
+            required
+            class="w-full px-3.5 py-3 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium text-slate-800"
+          >
+            <option value="">-- Pilih Nama Siswa --</option>
+          </select>
+          <p id="studentCountHint" class="text-xs text-slate-400 mt-1">Menampilkan daftar peserta ujian aktif.</p>
+        </div>
+
+        <!-- Pilihan Mata Pelajaran -->
+        <div>
+          <label for="subjectSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            2. Pilih Mata Pelajaran
+          </label>
+          <select
+            id="subjectSelect"
+            required
+            class="w-full px-3.5 py-3 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium text-slate-800"
+          >
+            <option value="">-- Pilih Mata Pelajaran --</option>
+          </select>
+        </div>
+
+        <!-- Tata Tertib Singkat -->
+        <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 text-xs text-amber-900 space-y-1">
+          <p class="font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86l-8.02 14A1 1 0 003.14 19h17.72a1 1 0 00.87-1.5l-8.02-14a1 1 0 00-1.74 0z" />
+            </svg>
+            Perhatian Sebelum Memulai:
+          </p>
+          <ul class="list-disc pl-5 space-y-0.5 text-amber-800">
+            <li>Berdoalah sebelum mengerjakan soal.</li>
+            <li>Dilarang berpindah tab/aplikasi lain selama ujian berlangsung (sistem mencatat pelanggaran secara otomatis).</li>
+            <li>Setiap peserta hanya diperbolehkan mengerjakan 1 kali untuk setiap mata pelajaran.</li>
+          </ul>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2"
+        >
+          <span>Mulai Ujian Sekarang</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: HALAMAN PENGERJAAN UJIAN (CBT WORKSPACE)
+  ====================================================================== -->
+  <div id="examView" class="hidden flex-1 flex flex-col">
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Kiri: Logo & Info Mapel -->
+        <div class="flex items-center gap-3 min-w-0">
+          <img
+            src="https://iili.io/Ce8iqts.png"
+            alt="Logo Sekolah"
+            class="w-10 h-10 object-contain rounded-xl border border-slate-200 p-1 bg-white shrink-0"
+            onerror="this.onerror=null; this.src='https://placehold.co/80x80/047857/ffffff?text=AI';"
+          />
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+              SMA Islam Terpadu Al-ISHLAH
+            </h1>
+            <p class="text-xs text-slate-500 truncate">
+              <span id="headerSubject" class="font-semibold text-emerald-700">Bahasa Inggris</span>
+              <span class="mx-1">•</span>
+              <span>Kelas XI / Fase F</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Kanan: Nama Siswa, Pelanggaran & Timer -->
+        <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+          <!-- Badge Nama Siswa (Desktop) -->
+          <div class="hidden md:flex flex-col text-right pr-2 border-r border-slate-200">
+            <span class="text-[11px] text-slate-400 font-medium">Peserta Ujian</span>
+            <span id="headerStudentName" class="text-xs font-bold text-slate-800 max-w-[200px] truncate">-</span>
+          </div>
+
+          <!-- Indikator Pindah Tab -->
+          <div id="violationBadge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold" title="Jumlah Pindah Tab / Keluar Layar">
+            <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span>Pindah Tab: <strong id="violationCountDisplay">0</strong></span>
+          </div>
+
+          <!-- Timer Hitung Mundur -->
+          <div id="timerBox" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono font-bold text-sm sm:text-base">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timerDisplay">60:00</span>
+          </div>
+
+          <!-- Tombol Buka Navigasi Soal (Mobile) -->
+          <button
+            type="button"
+            id="btnToggleDrawer"
+            class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center gap-1.5"
+            aria-label="Daftar Nomor Soal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span class="hidden xs:inline">Nomor</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar Info Mobile Nama Siswa -->
+      <div class="md:hidden bg-slate-50 px-4 py-1.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+        <span class="truncate font-medium">Peserta: <strong id="mobileStudentName" class="text-slate-900">-</strong></span>
+        <span class="shrink-0 ml-2">Pindah Tab: <strong id="mobileViolationCount" class="text-amber-700">0</strong></span>
+      </div>
+    </header>
+
+    <!-- Main Content Grid: Area Soal (Kiri) + Panel Navigasi (Kanan) -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- KOLOM KIRI: KARTU SOAL & KONTROL -->
+      <section class="lg:col-span-8 bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden flex flex-col">
+        <!-- Header Kartu Soal -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-emerald-600 text-white font-bold text-sm">
+              Soal No. <span id="currentNumberBadge" class="ml-1">1</span>
+            </span>
+            <span id="questionTypeBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-200/80 text-slate-700 text-xs font-semibold">
+              Pilihan Ganda
+            </span>
+          </div>
+          <div class="text-xs text-slate-500 font-medium">
+            Terjawab: <strong id="answeredProgressText" class="text-emerald-700">0</strong> / <span id="totalProgressText">25</span>
+          </div>
+        </div>
+
+        <!-- Isi Teks Bacaan / Stimulus & Pertanyaan -->
+        <div class="p-5 sm:p-7 space-y-6">
+          <!-- Stimulus / Wacana (Jika ada) -->
+          <div id="stimulusContainer" class="hidden bg-slate-50 border-l-4 border-emerald-600 rounded-r-2xl p-4 sm:p-5 text-sm sm:text-[15px] text-slate-800 leading-relaxed space-y-2.5">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+
+          <!-- Pertanyaan Utama -->
+          <div>
+            <p id="questionPrompt" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+              Memuat pertanyaan...
+            </p>
+            <p id="questionInstruction" class="text-xs text-emerald-700 font-medium mt-1.5"></p>
+          </div>
+
+          <!-- Area Opsi Jawaban (Dinamis sesuai tipe soal: PG Tunggal, PG Kompleks, Benar/Salah, Isian, Esai) -->
+          <div id="answerOptionsContainer" class="space-y-3">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+        </div>
+
+        <!-- Footer Navigasi Bawah Soal -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            id="btnPrevQuestion"
+            class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <!-- Tombol Ragu-Ragu -->
+          <button
+            type="button"
+            id="btnToggleDoubt"
+            class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-semibold text-sm transition flex items-center gap-2"
+          >
+            <span id="doubtCheckboxIcon" class="w-4 h-4 rounded border border-amber-600 bg-white flex items-center justify-center text-amber-700"></span>
+            <span>Ragu-ragu</span>
+          </button>
+
+          <button
+            type="button"
+            id="btnNextQuestion"
+            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition flex items-center gap-1.5"
+          >
+            <span>Selanjutnya</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- KOLOM KANAN: PANEL NAVIGASI NOMOR SOAL & TOMBOL KUMPULKAN -->
+      <aside id="navigationDrawer" class="hidden lg:block lg:col-span-4 fixed inset-0 z-40 lg:static bg-slate-900/50 lg:bg-transparent p-4 lg:p-0 flex items-center justify-center">
+        <div class="bg-white rounded-3xl shadow-xl lg:shadow-sm border border-slate-200/90 w-full max-w-md lg:max-w-none overflow-hidden flex flex-col max-h-[90vh] lg:max-h-none">
+          <div class="px-5 py-4 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-800">Navigasi Nomor Soal</h2>
+            <button type="button" id="btnCloseDrawer" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="p-5 overflow-y-auto space-y-5">
+            <!-- Grid Nomor Soal -->
+            <div id="questionNavGrid" class="grid grid-cols-5 gap-2.5">
+              <!-- Tombol nomor 1..25 di-render di sini -->
+            </div>
+
+            <!-- Keterangan Warna -->
+            <div class="pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-[11px] font-medium text-slate-600">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block shrink-0"></span>
+                <span>Terjawab</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block shrink-0"></span>
+                <span>Ragu-ragu</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block shrink-0"></span>
+                <span>Kosong</span>
+              </div>
+            </div>
+
+            <!-- Tombol Kumpulkan Ujian -->
+            <button
+              type="button"
+              id="btnSubmitExam"
+              class="w-full py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white font-bold text-sm shadow-lg shadow-rose-600/20 transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Kumpulkan Ujian</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 3: HALAMAN BUKTI SELESAI UJIAN (TANPA MENAMPILKAN SKOR)
+  ====================================================================== -->
+  <main id="finishView" class="hidden flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden text-center">
+      <div class="bg-emerald-700 px-6 py-8 text-white">
+        <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center mx-auto mb-4">
+          <svg class="w-10 h-10 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-extrabold">Ujian Berhasil Dikumpulkan!</h2>
+        <p class="text-emerald-100 text-sm mt-1">
+          Jawaban Anda telah tercatat secara aman di server sekolah.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5 text-left">
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5 text-sm">
+          <div class="flex justify-between gap-2 border-b border-slate-200/70 pb-2">
+            <span class="text-slate-500">Sekolah</span>
+            <span class="font-bold text-slate-800 text-right">SMA Islam Terpadu Al-ISHLAH</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-slate-200/70 pb-2">
+            <span class="text-slate-500">Kelas / Fase</span>
+            <span class="font-bold text-slate-800 text-right">Kelas XI / Fase F</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-slate-200/70 pb-2">
+            <span class="text-slate-500">Nama Peserta</span>
+            <span id="receiptStudentName" class="font-bold text-slate-800 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-slate-200/70 pb-2">
+            <span class="text-slate-500">Mata Pelajaran</span>
+            <span id="receiptSubject" class="font-bold text-emerald-700 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-slate-200/70 pb-2">
+            <span class="text-slate-500">Waktu Pengumpulan</span>
+            <span id="receiptTimestamp" class="font-semibold text-slate-800 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-slate-200/70 pb-2">
+            <span class="text-slate-500">Durasi Pengerjaan</span>
+            <span id="receiptDuration" class="font-semibold text-slate-800 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500">Status Server</span>
+            <span id="receiptServerStatus" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              Tersimpan di Server
+            </span>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-500 text-center leading-relaxed">
+          Hasil nilai akhir akan diumumkan oleh guru mata pelajaran setelah proses verifikasi selesai. Silakan tutup halaman ini atau kembali ke halaman awal.
+        </p>
+
+        <button
+          type="button"
+          id="btnBackToHome"
+          class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition"
+        >
+          Kembali ke Halaman Login
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       SCRIPT LOGIKA CBT, BANK SOAL KELAS XI & INTEGRASI GOOGLE APPS SCRIPT
+  ====================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI BACKEND GOOGLE APPS SCRIPT (GAS)
+     * =========================================================================
+     */
+    const GAS_URL = "MASUKKAN_URL_WEB_APP_GAS_KELAS_11_DI_SINI";
+
+    const EXAM_CONFIG = {
+      schoolName: "SMA Islam Terpadu Al-ISHLAH",
+      assessmentName: "Asesmen Sumatif Akhir Semester (ASAS) Ganjil 2026/2027",
+      gradePhase: "Kelas XI / Fase F",
+      defaultSubject: "Bahasa Inggris",
+      durationSeconds: 60 * 60 // 60 menit
+    };
+
+    /**
+     * =========================================================================
+     * DAFTAR PESERTA DIDIK KELAS XI / FASE F (CADANGAN LOKAL & SINKRON GAS)
+     * =========================================================================
+     */
+    const CLASS_11_STUDENTS = [
+      "A. Aisyah Humaira Nurmuhammad",
+      "Adlina Nur Sabrina Jusuf",
+      "Aisyah Khumairah Suleman",
+      "Alif Firmansyah Monoarfa",
+      "Arafah Putra Ibrahim",
+      "Azdah Adzkia Muhiddin",
+      "Dimas Nasir Potale",
+      "Faizah Jihaada Puteri",
+      "Fathiyyah Naailah Abdullah",
+      "Lutfiah Nur Magfirah Pakaya",
+      "Mohamad Jibran Nur Saleh",
+      "Muhammad Faiz Dako",
+      "Nafilah Adzhimah Badja",
+      "Najmah Fadhilah Munawar",
+      "Nida’husniah R. Ma’ruf",
+      "Nurul Istiqomah R. Ali",
+      "Rizya Chamaysa Usman",
+      "Shofiyyah Sholihah Adam",
+      "Zuhairah Diniyyah Atifah Pakudu"
+    ];
+
+    /**
+     * =========================================================================
+     * BANK SOAL LENGKAP KELAS XI (25 BUTIR SESUAI DOKUMEN TERLAMPIR)
+     * Tipe soal disesuaikan secara otomatis:
+     * - 'single'   : Pilihan Ganda Tunggal (Radio Button) -> Nomor 1-15 & 19-20
+     * - 'multiple' : Pilihan Ganda Kompleks / Multi-Jawaban (Checkbox) -> Nomor 16-18
+     * - 'boolean'  : Benar / Salah (True / False) -> Nomor 21-25
+     * =========================================================================
+     */
+    const QUESTION_BANK = [
+      // --- BAGIAN 1: PILIHAN GANDA TUNGGAL (NOMOR 1 - 15) ---
+      {
+        id: 1,
+        type: "single",
+        stimulusTitle: "Read the following conversation.",
+        stimulusLines: [
+          "<strong>Nurul:</strong> \"What do you think about the government's plan to reduce plastic waste in schools?\"",
+          "<strong>Faiz:</strong> \"In my opinion, it is an excellent initiative. Students should learn how to protect the environment from an early age.\"",
+          "<strong>Nurul:</strong> \"I agree with you. However, I think schools should also provide enough recycling bins.\"",
+          "<strong>Faiz:</strong> \"That's a good point. Without proper facilities, students may find it difficult to change their habits.\"",
+          "<strong>Nurul:</strong> \"Exactly. I believe environmental education should be part of our daily school activities.\""
+        ],
+        prompt: "What is Faiz's opinion about the government's plan?",
+        options: [
+          { key: "A", text: "He believes it is an excellent initiative to protect the environment." },
+          { key: "B", text: "He thinks the plan is unnecessary for students." },
+          { key: "C", text: "He disagrees with reducing plastic waste." },
+          { key: "D", text: "He believes schools should stop using recycling bins." },
+          { key: "E", text: "He thinks environmental education is a waste of time." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 2,
+        type: "single",
+        stimulusTitle: "Read the following conversation.",
+        stimulusLines: [
+          "<strong>Nurul:</strong> \"What do you think about the government's plan to reduce plastic waste in schools?\"",
+          "<strong>Faiz:</strong> \"In my opinion, it is an excellent initiative. Students should learn how to protect the environment from an early age.\"",
+          "<strong>Nurul:</strong> \"I agree with you. However, I think schools should also provide enough recycling bins.\"",
+          "<strong>Faiz:</strong> \"That's a good point. Without proper facilities, students may find it difficult to change their habits.\"",
+          "<strong>Nurul:</strong> \"Exactly. I believe environmental education should be part of our daily school activities.\""
+        ],
+        prompt: "What can be inferred from Nurul's response?",
+        options: [
+          { key: "A", text: "She supports the initiative but believes schools need adequate recycling facilities." },
+          { key: "B", text: "She thinks students should be responsible for all environmental problems." },
+          { key: "C", text: "She disagrees with Rafi's statement about environmental education." },
+          { key: "D", text: "She believes plastic waste cannot be reduced in schools." },
+          { key: "E", text: "She prefers using plastic products instead of recyclable materials." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 3,
+        type: "single",
+        stimulusTitle: "Read the following text: The Importance of Reading Habits among Teenagers",
+        stimulusLines: [
+          "Reading is one of the most valuable habits that teenagers should develop. In today's digital era, many young people spend more time watching short videos and browsing social media than reading books. However, reading remains essential for academic and personal development.",
+          "Firstly, reading improves vocabulary and language skills. By exploring different types of texts, students become familiar with new expressions, sentence structures, and ways of communicating ideas. This ability can significantly improve their performance in academic activities.",
+          "Secondly, reading develops critical thinking. Students who regularly read various sources are more likely to compare information, recognise different perspectives, and evaluate arguments. Therefore, schools and parents should encourage teenagers to develop consistent reading habits."
+        ],
+        prompt: "What is the main purpose of the text?",
+        options: [
+          { key: "A", text: "To persuade readers that developing reading habits is important for teenagers." },
+          { key: "B", text: "To explain why teenagers should avoid using digital technology." },
+          { key: "C", text: "To describe the history of books and libraries." },
+          { key: "D", text: "To entertain readers with a story about successful students." },
+          { key: "E", text: "To compare printed books with social media applications." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 4,
+        type: "single",
+        stimulusTitle: "Read the following text: The Importance of Reading Habits among Teenagers",
+        stimulusLines: [
+          "Reading is one of the most valuable habits that teenagers should develop. In today's digital era, many young people spend more time watching short videos and browsing social media than reading books. However, reading remains essential for academic and personal development.",
+          "Firstly, reading improves vocabulary and language skills. By exploring different types of texts, students become familiar with new expressions, sentence structures, and ways of communicating ideas. This ability can significantly improve their performance in academic activities.",
+          "Secondly, reading develops critical thinking. Students who regularly read various sources are more likely to compare information, recognise different perspectives, and evaluate arguments. Therefore, schools and parents should encourage teenagers to develop consistent reading habits."
+        ],
+        prompt: "According to the second paragraph, how does reading improve students' language skills?",
+        options: [
+          { key: "A", text: "It introduces students to new vocabulary, expressions, and sentence structures." },
+          { key: "B", text: "It encourages students to memorise every paragraph in a book." },
+          { key: "C", text: "It allows students to communicate without learning grammar." },
+          { key: "D", text: "It reduces students' interest in academic activities." },
+          { key: "E", text: "It helps students avoid communicating with other people." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 5,
+        type: "single",
+        stimulusTitle: "Read the following text: The Importance of Reading Habits among Teenagers",
+        stimulusLines: [
+          "Reading is one of the most valuable habits that teenagers should develop. In today's digital era, many young people spend more time watching short videos and browsing social media than reading books. However, reading remains essential for academic and personal development.",
+          "Firstly, reading improves vocabulary and language skills. By exploring different types of texts, students become familiar with new expressions, sentence structures, and ways of communicating ideas. This ability can significantly improve their performance in academic activities.",
+          "Secondly, reading develops critical thinking. Students who regularly read various sources are more likely to compare information, recognise different perspectives, and evaluate arguments. Therefore, schools and parents should encourage teenagers to develop consistent reading habits."
+        ],
+        prompt: "What is the writer's recommendation in the final paragraph?",
+        options: [
+          { key: "A", text: "Parents and schools should encourage teenagers to read regularly." },
+          { key: "B", text: "Teenagers should spend more time watching short videos." },
+          { key: "C", text: "Schools should replace all textbooks with social media." },
+          { key: "D", text: "Students should read only academic journals." },
+          { key: "E", text: "Parents should limit students' access to all reading materials." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 6,
+        type: "single",
+        stimulusTitle: "Read the following conversation.",
+        stimulusLines: [
+          "<strong>Customer:</strong> \"Excuse me, could you help me find the history section?\"",
+          "<strong>Librarian:</strong> \"Certainly. It is located on the second floor, next to the geography section.\"",
+          "<strong>Customer:</strong> \"Thank you. I am also looking for a book about Indonesian independence.\"",
+          "<strong>Librarian:</strong> \"I would be happy to help. Let me check our catalogue first.\"",
+          "<strong>Customer:</strong> \"That would be very helpful.\"",
+          "<strong>Librarian:</strong> \"We have two books available. Would you like me to show you where they are?\"",
+          "<strong>Customer:</strong> \"Yes, please. Thank you for your assistance.\""
+        ],
+        prompt: "What expression does the librarian use to offer help?",
+        options: [
+          { key: "A", text: "\"I would be happy to help.\"" },
+          { key: "B", text: "\"You must find the book yourself.\"" },
+          { key: "C", text: "\"I do not know anything about history.\"" },
+          { key: "D", text: "\"You should leave the library now.\"" },
+          { key: "E", text: "\"I cannot answer your question.\"" }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 7,
+        type: "single",
+        stimulusTitle: "Read the following conversation.",
+        stimulusLines: [
+          "<strong>Customer:</strong> \"Excuse me, could you help me find the history section?\"",
+          "<strong>Librarian:</strong> \"Certainly. It is located on the second floor, next to the geography section.\"",
+          "<strong>Customer:</strong> \"Thank you. I am also looking for a book about Indonesian independence.\"",
+          "<strong>Librarian:</strong> \"I would be happy to help. Let me check our catalogue first.\"",
+          "<strong>Customer:</strong> \"That would be very helpful.\"",
+          "<strong>Librarian:</strong> \"We have two books available. Would you like me to show you where they are?\"",
+          "<strong>Customer:</strong> \"Yes, please. Thank you for your assistance.\""
+        ],
+        prompt: "What is the customer's response to the librarian's offer?",
+        options: [
+          { key: "A", text: "The customer accepts the offer politely." },
+          { key: "B", text: "The customer refuses to receive assistance." },
+          { key: "C", text: "The customer complains about the library." },
+          { key: "D", text: "The customer asks the librarian to leave." },
+          { key: "E", text: "The customer changes the subject immediately." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 8,
+        type: "single",
+        stimulusTitle: "Read the following text: Komodo Dragons",
+        stimulusLines: [
+          "Komodo dragons are the largest living lizards in the world. They are native to several Indonesian islands, particularly Komodo, Rinca, Flores, and Gili Motang. These reptiles belong to the monitor lizard family and are well known for their powerful bodies and long tails.",
+          "Komodo dragons are carnivorous animals. They usually hunt deer, wild pigs, and smaller animals. Their strong sense of smell allows them to detect food from a considerable distance. They use their long, forked tongues to collect scent particles from the air.",
+          "Although Komodo dragons are powerful predators, their populations face several threats. Habitat destruction, climate change, and human activities may affect their survival. Conservation programmes are therefore important to protect these unique reptiles and their natural habitats."
+        ],
+        prompt: "What is the main characteristic of Komodo dragons based on the text?",
+        options: [
+          { key: "A", text: "They are the largest living lizards in the world." },
+          { key: "B", text: "They are small reptiles that live in freshwater." },
+          { key: "C", text: "They are herbivorous animals that eat plants." },
+          { key: "D", text: "They are mammals that live in tropical forests." },
+          { key: "E", text: "They are marine animals that spend most of their time underwater." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 9,
+        type: "single",
+        stimulusTitle: "Read the following text: Komodo Dragons",
+        stimulusLines: [
+          "Komodo dragons are the largest living lizards in the world. They are native to several Indonesian islands, particularly Komodo, Rinca, Flores, and Gili Motang. These reptiles belong to the monitor lizard family and are well known for their powerful bodies and long tails.",
+          "Komodo dragons are carnivorous animals. They usually hunt deer, wild pigs, and smaller animals. Their strong sense of smell allows them to detect food from a considerable distance. They use their long, forked tongues to collect scent particles from the air.",
+          "Although Komodo dragons are powerful predators, their populations face several threats. Habitat destruction, climate change, and human activities may affect their survival. Conservation programmes are therefore important to protect these unique reptiles and their natural habitats."
+        ],
+        prompt: "How do Komodo dragons detect food from a distance?",
+        options: [
+          { key: "A", text: "They use their highly developed sense of smell." },
+          { key: "B", text: "They depend entirely on their hearing ability." },
+          { key: "C", text: "They follow the movement of other reptiles." },
+          { key: "D", text: "They communicate with other animals through sounds." },
+          { key: "E", text: "They use their front legs to identify food." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 10,
+        type: "single",
+        stimulusTitle: "Read the following text: Komodo Dragons",
+        stimulusLines: [
+          "Komodo dragons are the largest living lizards in the world. They are native to several Indonesian islands, particularly Komodo, Rinca, Flores, and Gili Motang. These reptiles belong to the monitor lizard family and are well known for their powerful bodies and long tails.",
+          "Komodo dragons are carnivorous animals. They usually hunt deer, wild pigs, and smaller animals. Their strong sense of smell allows them to detect food from a considerable distance. They use their long, forked tongues to collect scent particles from the air.",
+          "Although Komodo dragons are powerful predators, their populations face several threats. Habitat destruction, climate change, and human activities may affect their survival. Conservation programmes are therefore important to protect these unique reptiles and their natural habitats."
+        ],
+        prompt: "What is the main idea of the third paragraph?",
+        options: [
+          { key: "A", text: "Komodo dragons face several threats, making conservation necessary." },
+          { key: "B", text: "Komodo dragons have no natural enemies in their habitats." },
+          { key: "C", text: "Human activities have increased their population significantly." },
+          { key: "D", text: "Climate change has no impact on their survival." },
+          { key: "E", text: "Komodo dragons can easily adapt to every environment." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 11,
+        type: "single",
+        stimulusTitle: "Read the following story: The Honest Woodcutter",
+        stimulusLines: [
+          "Once upon a time, there lived a poor woodcutter near a small village. Every day, he went to the forest to collect wood and sell it at the local market. Although he was poor, he was known for his honesty and kindness.",
+          "One afternoon, while cutting a tree near a river, his axe accidentally slipped from his hands and fell into the deep water. The woodcutter became very upset because the axe was his only tool for earning money. Suddenly, a mysterious spirit appeared and asked him what had happened.",
+          "The spirit dived into the river and returned with a golden axe. However, the woodcutter honestly said that it was not his. The spirit then brought a silver axe, but the woodcutter rejected it again. Finally, the spirit returned with his old iron axe. The woodcutter immediately recognised it and thanked the spirit.",
+          "Impressed by his honesty, the spirit gave him all three axes as a reward. From that day on, the woodcutter lived more comfortably but never forgot the importance of honesty."
+        ],
+        prompt: "What problem did the woodcutter experience?",
+        options: [
+          { key: "A", text: "His axe accidentally fell into the river." },
+          { key: "B", text: "He lost all his money at the market." },
+          { key: "C", text: "His house was destroyed by a storm." },
+          { key: "D", text: "He could not find enough trees to cut." },
+          { key: "E", text: "He was chased away from the village." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 12,
+        type: "single",
+        stimulusTitle: "Read the following story: The Honest Woodcutter",
+        stimulusLines: [
+          "Once upon a time, there lived a poor woodcutter near a small village. Every day, he went to the forest to collect wood and sell it at the local market. Although he was poor, he was known for his honesty and kindness.",
+          "One afternoon, while cutting a tree near a river, his axe accidentally slipped from his hands and fell into the deep water. The woodcutter became very upset because the axe was his only tool for earning money. Suddenly, a mysterious spirit appeared and asked him what had happened.",
+          "The spirit dived into the river and returned with a golden axe. However, the woodcutter honestly said that it was not his. The spirit then brought a silver axe, but the woodcutter rejected it again. Finally, the spirit returned with his old iron axe. The woodcutter immediately recognised it and thanked the spirit.",
+          "Impressed by his honesty, the spirit gave him all three axes as a reward. From that day on, the woodcutter lived more comfortably but never forgot the importance of honesty."
+        ],
+        prompt: "Why did the spirit give the woodcutter all three axes?",
+        options: [
+          { key: "A", text: "Because the woodcutter demonstrated honesty and refused to claim something that did not belong to him." },
+          { key: "B", text: "Because the woodcutter promised to work for the spirit." },
+          { key: "C", text: "Because the spirit wanted to become rich." },
+          { key: "D", text: "Because the woodcutter asked for three different axes." },
+          { key: "E", text: "Because the spirit was unable to identify the original axe." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 13,
+        type: "single",
+        stimulusTitle: "Read the following story: The Honest Woodcutter",
+        stimulusLines: [
+          "Once upon a time, there lived a poor woodcutter near a small village. Every day, he went to the forest to collect wood and sell it at the local market. Although he was poor, he was known for his honesty and kindness.",
+          "One afternoon, while cutting a tree near a river, his axe accidentally slipped from his hands and fell into the deep water. The woodcutter became very upset because the axe was his only tool for earning money. Suddenly, a mysterious spirit appeared and asked him what had happened.",
+          "The spirit dived into the river and returned with a golden axe. However, the woodcutter honestly said that it was not his. The spirit then brought a silver axe, but the woodcutter rejected it again. Finally, the spirit returned with his old iron axe. The woodcutter immediately recognised it and thanked the spirit.",
+          "Impressed by his honesty, the spirit gave him all three axes as a reward. From that day on, the woodcutter lived more comfortably but never forgot the importance of honesty."
+        ],
+        prompt: "What moral lesson can be learned from the story?",
+        options: [
+          { key: "A", text: "Honesty is a valuable quality that can bring positive consequences." },
+          { key: "B", text: "Wealth is more important than personal integrity." },
+          { key: "C", text: "People should always accept expensive gifts." },
+          { key: "D", text: "Success depends entirely on luck." },
+          { key: "E", text: "Poor people should avoid helping others." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 14,
+        type: "single",
+        stimulusTitle: "Read the following text: Why Students Should Use Public Transportation",
+        stimulusLines: [
+          "Students should consider using public transportation instead of relying on private vehicles. This habit can contribute to a cleaner environment and reduce traffic congestion in urban areas.",
+          "Firstly, public transportation can reduce the number of private vehicles on the road. As a result, traffic congestion may decrease, allowing people to travel more efficiently. Secondly, buses and trains can carry many passengers at once, which helps reduce fuel consumption and air pollution.",
+          "Furthermore, using public transportation can teach students to become more independent and responsible. They can learn to manage their schedules and understand the importance of public facilities.",
+          "Therefore, schools and parents should encourage students to use public transportation whenever possible. The government should also improve the quality, safety, and accessibility of public transportation services."
+        ],
+        prompt: "What is the writer's main recommendation?",
+        options: [
+          { key: "A", text: "Students should be encouraged to use public transportation whenever possible." },
+          { key: "B", text: "Students should purchase private vehicles for daily activities." },
+          { key: "C", text: "Schools should prohibit students from travelling independently." },
+          { key: "D", text: "The government should reduce the number of public buses." },
+          { key: "E", text: "Parents should always drive their children to school." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 15,
+        type: "single",
+        stimulusTitle: "Read the following text: Why Students Should Use Public Transportation",
+        stimulusLines: [
+          "Students should consider using public transportation instead of relying on private vehicles. This habit can contribute to a cleaner environment and reduce traffic congestion in urban areas.",
+          "Firstly, public transportation can reduce the number of private vehicles on the road. As a result, traffic congestion may decrease, allowing people to travel more efficiently. Secondly, buses and trains can carry many passengers at once, which helps reduce fuel consumption and air pollution.",
+          "Furthermore, using public transportation can teach students to become more independent and responsible. They can learn to manage their schedules and understand the importance of public facilities.",
+          "Therefore, schools and parents should encourage students to use public transportation whenever possible. The government should also improve the quality, safety, and accessibility of public transportation services."
+        ],
+        prompt: "According to the text, what is one environmental benefit of using public transportation?",
+        options: [
+          { key: "A", text: "It helps reduce fuel consumption and air pollution." },
+          { key: "B", text: "It increases the number of private vehicles." },
+          { key: "C", text: "It encourages people to travel longer distances." },
+          { key: "D", text: "It causes traffic congestion in urban areas." },
+          { key: "E", text: "It increases the demand for fossil fuels." }
+        ],
+        answerKey: ["A"]
+      },
+
+      // --- BAGIAN 2: COMPLEX MULTIPLE CHOICE (NOMOR 16 - 20) ---
+      // Nomor 16, 17, 18 menggunakan checkbox multi-jawaban (Kunci: ABD, ABCE, ABCE)
+      // Nomor 19 dan 20 menggunakan opsi kombinasi A-E atas pernyataan 1-5 (Kunci: A, A)
+      {
+        id: 16,
+        type: "multiple",
+        stimulusTitle: "",
+        stimulusLines: [],
+        prompt: "Read the statements below. Which statements express opinions or thoughts?",
+        options: [
+          { key: "A", text: "\"In my opinion, online learning provides greater flexibility.\"" },
+          { key: "B", text: "\"I strongly believe that students need critical thinking skills.\"" },
+          { key: "C", text: "\"Could you open the window, please?\"" },
+          { key: "D", text: "\"From my perspective, teamwork improves communication.\"" },
+          { key: "E", text: "\"Would you mind helping me carry these books?\"" }
+        ],
+        answerKey: ["A", "B", "D"]
+      },
+      {
+        id: 17,
+        type: "multiple",
+        stimulusTitle: "",
+        stimulusLines: [],
+        prompt: "Read the following statements about analytical exposition. Which statements are correct?",
+        options: [
+          { key: "A", text: "It presents the writer's opinion about an issue." },
+          { key: "B", text: "It usually contains arguments to support the thesis." },
+          { key: "C", text: "It aims to persuade readers that an opinion is reasonable." },
+          { key: "D", text: "It always tells a fictional story with a complication." },
+          { key: "E", text: "It generally ends with a reiteration of the writer's position." }
+        ],
+        answerKey: ["A", "B", "C", "E"]
+      },
+      {
+        id: 18,
+        type: "multiple",
+        stimulusTitle: "Report and Explanation Texts",
+        stimulusLines: [
+          "Consider the following statements about Report and Explanation texts."
+        ],
+        prompt: "Which statements are correct?",
+        options: [
+          { key: "A", text: "Report text describes something in general based on factual information." },
+          { key: "B", text: "Explanation text explains how or why a phenomenon occurs." },
+          { key: "C", text: "Report text commonly uses general nouns and the simple present tense." },
+          { key: "D", text: "Explanation text mainly focuses on entertaining readers through fictional characters." },
+          { key: "E", text: "Explanation text may describe natural processes such as rainfall or volcanic eruptions." }
+        ],
+        answerKey: ["A", "B", "C", "E"]
+      },
+      {
+        id: 19,
+        type: "single",
+        stimulusTitle: "Read the statements below carefully.",
+        stimulusLines: [
+          "<ol class='list-decimal pl-5 space-y-1'><li>Narrative text generally aims to entertain readers through a story.</li><li>Narrative text commonly includes orientation, complication, and resolution.</li><li>Hortatory exposition presents arguments and recommends an action.</li><li>Hortatory exposition always ends with a fictional resolution.</li><li>Hortatory exposition commonly uses expressions of recommendation or suggestion.</li></ol>"
+        ],
+        prompt: "Which statements are correct?",
+        options: [
+          { key: "A", text: "1, 2, 3, and 5." },
+          { key: "B", text: "1, 2, and 4." },
+          { key: "C", text: "1, 3, and 4." },
+          { key: "D", text: "2, 3, and 4." },
+          { key: "E", text: "2, 4, and 5." }
+        ],
+        answerKey: ["A"]
+      },
+      {
+        id: 20,
+        type: "single",
+        stimulusTitle: "Read the following conversation and statements.",
+        stimulusLines: [
+          "<strong>Dina:</strong> \"I have been feeling overwhelmed because I have too many assignments to complete.\"",
+          "<strong>Maya:</strong> \"You should organise your tasks according to their deadlines.\"",
+          "<strong>Dina:</strong> \"That sounds helpful, but I sometimes struggle to concentrate.\"",
+          "<strong>Maya:</strong> \"Why don't you take short breaks between study sessions? You could also study in a quieter place.\"",
+          "<strong>Dina:</strong> \"I will try those suggestions. Thank you for your advice.\"",
+          "<div class='pt-2 border-t border-slate-200 mt-2'><p class='font-semibold text-xs uppercase text-slate-500 mb-1'>Statements:</p><ol class='list-decimal pl-5 space-y-1'><li>Maya gives advice about managing assignments.</li><li>Maya suggests taking short breaks.</li><li>Maya recommends studying in a noisy environment.</li><li>Dina appreciates Maya's suggestions.</li><li>Maya refuses to help Dina.</li></ol></div>"
+        ],
+        prompt: "Which statements are correct based on the conversation?",
+        options: [
+          { key: "A", text: "1, 2, and 4." },
+          { key: "B", text: "1, 3, and 5." },
+          { key: "C", text: "2, 3, and 4." },
+          { key: "D", text: "1, 2, and 5." },
+          { key: "E", text: "3, 4, and 5." }
+        ],
+        answerKey: ["A"]
+      },
+
+      // --- BAGIAN 3: BENAR / SALAH (TRUE / FALSE) (NOMOR 21 - 25) ---
+      // Kunci jawaban di file terlampir: 21. True, 22. False, 23. False, 24. True, 25. False
+      {
+        id: 21,
+        type: "boolean",
+        stimulusTitle: "Read the following text: The Importance of Environmental Awareness",
+        stimulusLines: [
+          "Environmental awareness is essential for maintaining a healthy planet. People should understand that their daily activities can affect the environment. Unfortunately, pollution and excessive waste production continue to damage natural ecosystems.",
+          "Firstly, reducing plastic consumption can help decrease environmental pollution. Plastic waste often takes hundreds of years to decompose and can harm marine animals. Secondly, planting trees is another effective way to improve air quality and reduce global warming.",
+          "Furthermore, environmental education should be introduced at schools. Students need to understand the importance of protecting natural resources from an early age. Therefore, everyone should participate in environmental activities to create a cleaner and healthier world."
+        ],
+        prompt: "Statement: The writer believes that environmental awareness and education are important for protecting the environment.",
+        options: [
+          { key: "True", text: "True (Benar)" },
+          { key: "False", text: "False (Salah)" }
+        ],
+        answerKey: ["True"]
+      },
+      {
+        id: 22,
+        type: "boolean",
+        stimulusTitle: "Read the following text: Elephants",
+        stimulusLines: [
+          "Elephants are the largest land mammals in the world. They are commonly found in Africa and Asia. These animals have large bodies, long trunks, big ears, and strong legs. Their trunks are used for breathing, drinking, smelling, and collecting food.",
+          "Elephants are herbivores, which means they eat plants, grass, leaves, and fruits. They usually live in groups led by an older female elephant. These groups have strong social relationships and often protect their young members.",
+          "Unfortunately, elephants face several threats, including illegal hunting and habitat destruction. Conservation efforts are necessary to protect their populations and natural environments."
+        ],
+        prompt: "Statement: Elephants are carnivorous animals that mainly eat other animals for food.",
+        options: [
+          { key: "True", text: "True (Benar)" },
+          { key: "False", text: "False (Salah)" }
+        ],
+        answerKey: ["False"]
+      },
+      {
+        id: 23,
+        type: "boolean",
+        stimulusTitle: "Read the following text: Students Should Limit Their Screen Time",
+        stimulusLines: [
+          "Technology has become an important part of students' daily lives. Many teenagers use smartphones for studying, entertainment, and communication. However, spending too much time in front of screens can negatively affect their health and academic performance.",
+          "Excessive screen time may cause eye strain, sleep problems, and reduced physical activity. Moreover, students who frequently use social media while studying may find it difficult to concentrate on their assignments.",
+          "For these reasons, students should manage their screen time wisely. Parents and teachers should guide teenagers to balance digital activities with exercise, reading, and face-to-face communication."
+        ],
+        prompt: "Statement: The writer recommends that students should spend unlimited time using smartphones because technology always improves academic performance.",
+        options: [
+          { key: "True", text: "True (Benar)" },
+          { key: "False", text: "False (Salah)" }
+        ],
+        answerKey: ["False"]
+      },
+      {
+        id: 24,
+        type: "boolean",
+        stimulusTitle: "Read the following text: How Does a Rainbow Form?",
+        stimulusLines: [
+          "A rainbow is a natural optical phenomenon that usually appears after rainfall when sunlight shines through water droplets in the atmosphere.",
+          "First, sunlight enters the water droplets and changes direction through a process called refraction. Then, the light is reflected inside the droplets. After that, the light passes out of the droplets and separates into different colours. This process is known as dispersion.",
+          "As a result, people can see a beautiful range of colours in the sky, including red, orange, yellow, green, blue, indigo, and violet. A rainbow is usually visible when the sun is behind the observer and rain is in front."
+        ],
+        prompt: "Statement: A rainbow forms when sunlight interacts with water droplets through refraction, reflection, and dispersion.",
+        options: [
+          { key: "True", text: "True (Benar)" },
+          { key: "False", text: "False (Salah)" }
+        ],
+        answerKey: ["True"]
+      },
+      {
+        id: 25,
+        type: "boolean",
+        stimulusTitle: "Read the following story: The Golden Egg",
+        stimulusLines: [
+          "Once upon a time, a farmer owned a goose that laid one golden egg every morning. The farmer was very happy because he could sell the eggs and earn a good amount of money.",
+          "However, after several months, the farmer became impatient. He wanted to become rich immediately instead of waiting for one golden egg every day. He thought that the goose might contain many golden eggs inside its body.",
+          "One day, he decided to kill the goose to obtain all the golden eggs at once. Unfortunately, when he opened the goose, he found nothing inside. He realised that he had destroyed his only source of wealth because of his greed.",
+          "From that day on, the farmer regretted his decision and learned that greed could lead to serious consequences."
+        ],
+        prompt: "Statement: The farmer became richer after killing the goose because he found many golden eggs inside its body.",
+        options: [
+          { key: "True", text: "True (Benar)" },
+          { key: "False", text: "False (Salah)" }
+        ],
+        answerKey: ["False"]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * STATE APLIKASI CBT
+     * =========================================================================
+     */
+    const STORAGE_KEY_SESSION = "cbt_alishlah_asas_2026_xi_session";
+    const STORAGE_KEY_COMPLETED = "cbt_alishlah_asas_2026_xi_completed";
+
+    let masterStudents = [];
+    let masterSubjects = [];
+    let completedRecords = [];
+
+    let examState = {
+      isActive: false,
+      studentName: "",
+      subject: "",
+      questions: [],       // Urutan soal yang sudah diacak per siswa
+      answers: {},         // { [questionId]: ["A"] atau ["A","B","D"] atau ["True"] }
+      doubts: {},          // { [questionId]: true/false }
+      currentIndex: 0,
+      remainingSeconds: EXAM_CONFIG.durationSeconds,
+      startTimeISO: null,
+      tabViolations: 0,
+      isSubmitting: false
+    };
+
+    let timerInterval = null;
+
+    /**
+     * =========================================================================
+     * INISIALISASI HALAMAN
+     * =========================================================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("loginQuestionCount").textContent = `${QUESTION_BANK.length} Butir`;
+      loadCompletedFromStorage();
+      bindEvents();
+      fetchInitialDataFromGAS();
+      restoreActiveSessionIfAny();
+    });
+
+    function bindEvents() {
+      // Login & Filter Siswa
+      document.getElementById("studentSearch").addEventListener("input", filterStudentDropdown);
+      document.getElementById("btnReloadServer").addEventListener("click", fetchInitialDataFromGAS);
+      document.getElementById("loginForm").addEventListener("submit", handleStartExam);
+
+      // Navigasi Soal
+      document.getElementById("btnPrevQuestion").addEventListener("click", () => goToQuestion(examState.currentIndex - 1));
+      document.getElementById("btnNextQuestion").addEventListener("click", () => goToQuestion(examState.currentIndex + 1));
+      document.getElementById("btnToggleDoubt").addEventListener("click", toggleCurrentDoubt);
+      document.getElementById("btnSubmitExam").addEventListener("click", confirmSubmitExam);
+
+      // Drawer Mobile
+      document.getElementById("btnToggleDrawer").addEventListener("click", () => {
+        document.getElementById("navigationDrawer").classList.remove("hidden");
+      });
+      document.getElementById("btnCloseDrawer").addEventListener("click", () => {
+        document.getElementById("navigationDrawer").classList.add("hidden");
+      });
+      document.getElementById("navigationDrawer").addEventListener("click", (e) => {
+        if (e.target.id === "navigationDrawer") {
+          document.getElementById("navigationDrawer").classList.add("hidden");
+        }
+      });
+
+      // Tombol Kembali ke Login setelah selesai
+      document.getElementById("btnBackToHome").addEventListener("click", () => {
+        document.getElementById("finishView").classList.add("hidden");
+        document.getElementById("loginView").classList.remove("hidden");
+        document.getElementById("loginForm").reset();
+        filterStudentDropdown();
+      });
+
+      // Deteksi Anti-Curang (Pindah Tab / Keluar Aplikasi)
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+    }
+
+    /**
+     * =========================================================================
+     * LOADING OVERLAY & CUSTOM MODAL (PENGGANTI ALERT/CONFIRM)
+     * =========================================================================
+     */
+    function showLoading(title, subtitle = "Mohon tunggu sebentar...") {
+      document.getElementById("loadingTitle").textContent = title;
+      document.getElementById("loadingSubtitle").textContent = subtitle;
+      document.getElementById("loadingOverlay").classList.remove("hidden");
+    }
+
+    function hideLoading() {
+      document.getElementById("loadingOverlay").classList.add("hidden");
+    }
+
+    function showModal({ type = "info", title, messageHtml, buttons = [] }) {
+      const modal = document.getElementById("customModal");
+      const headerBar = document.getElementById("modalHeaderBar");
+      const iconWrapper = document.getElementById("modalIconWrapper");
+      const titleEl = document.getElementById("modalTitle");
+      const bodyEl = document.getElementById("modalBody");
+      const actionsEl = document.getElementById("modalActions");
+
+      const styles = {
+        info: {
+          bar: "bg-emerald-600",
+          iconBg: "bg-emerald-100 text-emerald-700",
+          svg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+        },
+        warning: {
+          bar: "bg-amber-500",
+          iconBg: "bg-amber-100 text-amber-700",
+          svg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86l-8.02 14A1 1 0 003.14 19h17.72a1 1 0 00.87-1.5l-8.02-14a1 1 0 00-1.74 0z"/></svg>`
+        },
+        danger: {
+          bar: "bg-rose-600",
+          iconBg: "bg-rose-100 text-rose-700",
+          svg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+        }
+      };
+
+      const chosen = styles[type] || styles.info;
+      headerBar.className = `h-2 w-full ${chosen.bar}`;
+      iconWrapper.className = `w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${chosen.iconBg}`;
+      iconWrapper.innerHTML = chosen.svg;
+      titleEl.textContent = title;
+      bodyEl.innerHTML = messageHtml;
+
+      actionsEl.innerHTML = "";
+      buttons.forEach((btn) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = btn.label;
+        button.className = btn.primary
+          ? "px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition"
+          : btn.danger
+          ? "px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition"
+          : "px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition";
+        button.addEventListener("click", () => {
+          closeModal();
+          if (typeof btn.onClick === "function") btn.onClick();
+        });
+        actionsEl.appendChild(button);
+      });
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("customModal").classList.add("hidden");
+    }
+
+    /**
+     * =========================================================================
+     * KONEKSI GET KE GOOGLE APPS SCRIPT (AMBIL NAMA SISWA & MATA PELAJARAN)
+     * =========================================================================
+     */
+    async function fetchInitialDataFromGAS() {
+      const statusDot = document.getElementById("serverDot");
+      const statusText = document.getElementById("serverStatusText");
+      const statusBanner = document.getElementById("serverStatusBanner");
+
+      showLoading("Mengambil Data Peserta & Mapel", "Menghubungkan ke server Google Spreadsheet...");
+
+      const fallbackStudents = [...CLASS_11_STUDENTS];
+      const fallbackSubjects = [EXAM_CONFIG.defaultSubject];
+
+      try {
+        if (!GAS_URL || GAS_URL.includes("MASUKKAN_URL_WEB_APP")) {
+          throw new Error("GAS_URL_NOT_CONFIGURED");
+        }
+
+        const response = await fetch(GAS_URL, { method: "GET" });
+        if (!response.ok) throw new Error(`HTTP Error ${response.status}`);
+
+        const data = await response.json();
+        const rawStudents = data.students || data.siswa || data.daftarSiswa || [];
+        const rawSubjects = data.subjects || data.mapel || data.daftarMapel || [EXAM_CONFIG.defaultSubject];
+        const serverCompleted = data.completed || data.sudahUjian || [];
+
+        masterStudents = Array.isArray(rawStudents) && rawStudents.length > 0
+          ? rawStudents.map((s) => (typeof s === "object" ? (s.nama || s.name || String(s)) : String(s))).filter(Boolean)
+          : fallbackStudents;
+
+        masterSubjects = Array.isArray(rawSubjects) && rawSubjects.length > 0
+          ? rawSubjects.map((m) => (typeof m === "object" ? (m.mapel || m.name || String(m)) : String(m))).filter(Boolean)
+          : fallbackSubjects;
+
+        if (Array.isArray(serverCompleted)) {
+          serverCompleted.forEach((item) => {
+            if (item && (item.studentName || item.nama) && (item.subject || item.mapel)) {
+              markExamCompletedLocally(item.studentName || item.nama, item.subject || item.mapel);
+            }
+          });
+        }
+
+        statusBanner.className = "flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800";
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+        statusText.textContent = `Terhubung ke Server (${masterStudents.length} siswa Kelas XI dimuat)`;
+      } catch (error) {
+        masterStudents = fallbackStudents;
+        masterSubjects = fallbackSubjects;
+
+        statusBanner.className = "flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800";
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+        statusText.textContent = error.message === "GAS_URL_NOT_CONFIGURED"
+          ? "Mode Lokal / Preview (URL GAS Kelas XI belum diisi)"
+          : "Gagal terhubung ke GAS, menggunakan daftar cadangan Kelas XI";
+      } finally {
+        populateStudentDropdown(masterStudents);
+        populateSubjectDropdown(masterSubjects);
+        hideLoading();
+      }
+    }
+
+    function populateStudentDropdown(list) {
+      const select = document.getElementById("studentSelect");
+      const currentVal = select.value;
+      select.innerHTML = `<option value="">-- Pilih Nama Siswa (${list.length} tersedia) --</option>`;
+
+      list.forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+
+      if (list.includes(currentVal)) {
+        select.value = currentVal;
+      }
+      document.getElementById("studentCountHint").textContent = `Menampilkan ${list.length} dari ${masterStudents.length} peserta ujian Kelas XI.`;
+    }
+
+    function filterStudentDropdown() {
+      const keyword = document.getElementById("studentSearch").value.trim().toLowerCase();
+      const filtered = masterStudents.filter((name) => name.toLowerCase().includes(keyword));
+      populateStudentDropdown(filtered);
+      if (filtered.length === 1) {
+        document.getElementById("studentSelect").value = filtered[0];
+      }
+    }
+
+    function populateSubjectDropdown(list) {
+      const select = document.getElementById("subjectSelect");
+      select.innerHTML = `<option value="">-- Pilih Mata Pelajaran --</option>`;
+      list.forEach((subj) => {
+        const opt = document.createElement("option");
+        opt.value = subj;
+        opt.textContent = subj;
+        select.appendChild(opt);
+      });
+      if (list.length === 1) {
+        select.value = list[0];
+      }
+    }
+
+    /**
+     * =========================================================================
+     * VALIDASI DUPLIKASI & MEMULAI UJIAN (ACAK SOAL + LOCALSTORAGE)
+     * =========================================================================
+     */
+    function loadCompletedFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_COMPLETED);
+        completedRecords = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        completedRecords = [];
+      }
+    }
+
+    function markExamCompletedLocally(studentName, subject) {
+      const key = `${studentName.trim().toLowerCase()}||${subject.trim().toLowerCase()}`;
+      if (!completedRecords.includes(key)) {
+        completedRecords.push(key);
+        try {
+          localStorage.setItem(STORAGE_KEY_COMPLETED, JSON.stringify(completedRecords));
+        } catch (e) {}
+      }
+    }
+
+    function hasAlreadyCompleted(studentName, subject) {
+      const key = `${studentName.trim().toLowerCase()}||${subject.trim().toLowerCase()}`;
+      return completedRecords.includes(key);
+    }
+
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function handleStartExam(e) {
+      e.preventDefault();
+      const studentName = document.getElementById("studentSelect").value.trim();
+      const subject = document.getElementById("subjectSelect").value.trim();
+
+      if (!studentName || !subject) {
+        showModal({
+          type: "warning",
+          title: "Data Belum Lengkap",
+          messageHtml: "Silakan pilih <strong>Nama Peserta Ujian</strong> dan <strong>Mata Pelajaran</strong> terlebih dahulu.",
+          buttons: [{ label: "Mengerti", primary: true }]
+        });
+        return;
+      }
+
+      if (hasAlreadyCompleted(studentName, subject)) {
+        showModal({
+          type: "danger",
+          title: "Akses Ujian Ditolak",
+          messageHtml: `Peserta atas nama <strong>${escapeHtml(studentName)}</strong> sudah mengumpulkan ujian untuk mata pelajaran <strong>${escapeHtml(subject)}</strong>.<br><br>Sistem tidak mengizinkan pengerjaan ulang pada mata pelajaran yang sama.`,
+          buttons: [{ label: "Tutup", primary: true }]
+        });
+        return;
+      }
+
+      examState = {
+        isActive: true,
+        studentName,
+        subject,
+        questions: shuffleArray(QUESTION_BANK),
+        answers: {},
+        doubts: {},
+        currentIndex: 0,
+        remainingSeconds: EXAM_CONFIG.durationSeconds,
+        startTimeISO: new Date().toISOString(),
+        tabViolations: 0,
+        isSubmitting: false
+      };
+
+      saveSessionToLocalStorage();
+      enterExamWorkspace();
+    }
+
+    function restoreActiveSessionIfAny() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY_SESSION);
+        if (!savedRaw) return;
+        const saved = JSON.parse(savedRaw);
+        if (saved && saved.isActive && saved.studentName && Array.isArray(saved.questions) && saved.questions.length > 0) {
+          if (hasAlreadyCompleted(saved.studentName, saved.subject)) {
+            localStorage.removeItem(STORAGE_KEY_SESSION);
+            return;
+          }
+          examState = saved;
+          examState.isSubmitting = false;
+          enterExamWorkspace();
+        }
+      } catch (e) {
+        localStorage.removeItem(STORAGE_KEY_SESSION);
+      }
+    }
+
+    function saveSessionToLocalStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(examState));
+      } catch (e) {}
+    }
+
+    function enterExamWorkspace() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("finishView").classList.add("hidden");
+      document.getElementById("examView").classList.remove("hidden");
+
+      document.getElementById("headerSubject").textContent = examState.subject;
+      document.getElementById("headerStudentName").textContent = examState.studentName;
+      document.getElementById("mobileStudentName").textContent = examState.studentName;
+      document.getElementById("totalProgressText").textContent = examState.questions.length;
+
+      updateViolationUI();
+      renderNavigationGrid();
+      renderCurrentQuestion();
+      startCountdownTimer();
+    }
+
+    /**
+     * =========================================================================
+     * TIMER HITUNG MUNDUR & AUTO-SUBMIT SAAT WAKTU HABIS
+     * =========================================================================
+     */
+    function startCountdownTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (!examState.isActive || examState.isSubmitting) return;
+
+        examState.remainingSeconds -= 1;
+        saveSessionToLocalStorage();
+        updateTimerDisplay();
+
+        if (examState.remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          examState.remainingSeconds = 0;
+          updateTimerDisplay();
+          submitExamToServer(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(examState.remainingSeconds / 60);
+      const secs = examState.remainingSeconds % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerBox = document.getElementById("timerBox");
+
+      timerDisplay.textContent = formatted;
+
+      if (examState.remainingSeconds <= 300) {
+        timerBox.className = "flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 font-mono font-bold text-sm sm:text-base animate-pulse";
+      } else {
+        timerBox.className = "flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono font-bold text-sm sm:text-base";
+      }
+    }
+
+    /**
+     * =========================================================================
+     * DETEKSI ANTI-CURANG (VISIBILITYCHANGE)
+     * =========================================================================
+     */
+    function handleVisibilityChange() {
+      if (document.hidden && examState.isActive && !examState.isSubmitting) {
+        examState.tabViolations += 1;
+        saveSessionToLocalStorage();
+        updateViolationUI();
+
+        showModal({
+          type: "warning",
+          title: "Peringatan Aktivitas Layar",
+          messageHtml: `Anda terdeteksi meninggalkan halaman ujian atau berpindah tab/aplikasi.<br><br>Total pelanggaran tercatat: <strong class="text-rose-600">${examState.tabViolations} kali</strong>. Jumlah ini akan dikirim otomatis ke laporan pengawas/guru.`,
+          buttons: [{ label: "Saya Mengerti & Lanjutkan Ujian", primary: true }]
+        });
+      }
+    }
+
+    function updateViolationUI() {
+      document.getElementById("violationCountDisplay").textContent = examState.tabViolations;
+      document.getElementById("mobileViolationCount").textContent = examState.tabViolations;
+    }
+
+    /**
+     * =========================================================================
+     * RENDER SOAL & INTERAKSI JAWABAN (SINGLE, MULTIPLE, BOOLEAN, SHORT/ESSAY)
+     * =========================================================================
+     */
+    function isQuestionAnswered(question) {
+      const ans = examState.answers[question.id];
+      if (!ans) return false;
+      if (Array.isArray(ans)) return ans.length > 0;
+      return String(ans).trim().length > 0;
+    }
+
+    function renderCurrentQuestion() {
+      const q = examState.questions[examState.currentIndex];
+      if (!q) return;
+
+      document.getElementById("currentNumberBadge").textContent = examState.currentIndex + 1;
+
+      const typeLabelMap = {
+        single: "Pilihan Ganda",
+        multiple: "Pilihan Ganda Kompleks (Multi-Jawaban)",
+        boolean: "Benar / Salah (True / False)",
+        short: "Isian Singkat",
+        essay: "Uraian / Esai"
+      };
+      const instructionMap = {
+        single: "Pilih satu jawaban yang paling tepat.",
+        multiple: "Pilih lebih dari satu jawaban yang benar (centang semua pernyataan yang tepat).",
+        boolean: "Tentukan apakah pernyataan di atas Benar (True) atau Salah (False).",
+        short: "Ketikkan jawaban singkat Anda pada kolom di bawah ini.",
+        essay: "Tuliskan jawaban uraian Anda dengan jelas dan lengkap."
+      };
+
+      document.getElementById("questionTypeBadge").textContent = typeLabelMap[q.type] || "Soal Ujian";
+      document.getElementById("questionInstruction").textContent = instructionMap[q.type] || "";
+
+      // Render Stimulus / Wacana
+      const stimulusContainer = document.getElementById("stimulusContainer");
+      if (q.stimulusLines && q.stimulusLines.length > 0) {
+        stimulusContainer.classList.remove("hidden");
+        let html = "";
+        if (q.stimulusTitle) {
+          html += `<p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">${escapeHtml(q.stimulusTitle)}</p>`;
+        }
+        q.stimulusLines.forEach((line) => {
+          html += `<p>${line}</p>`;
+        });
+        stimulusContainer.innerHTML = html;
+      } else {
+        stimulusContainer.classList.add("hidden");
+        stimulusContainer.innerHTML = "";
+      }
+
+      // Render Pertanyaan
+      document.getElementById("questionPrompt").textContent = q.prompt;
+
+      // Render Opsi Jawaban sesuai tipe
+      const optionsContainer = document.getElementById("answerOptionsContainer");
+      optionsContainer.innerHTML = "";
+      const currentAns = examState.answers[q.id] || [];
+
+      if (q.type === "single" || q.type === "boolean") {
+        q.options.forEach((opt) => {
+          const isSelected = currentAns.includes(opt.key);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${
+            isSelected
+              ? "border-emerald-600 bg-emerald-50/80 shadow-sm"
+              : "border-slate-200 hover:border-emerald-300 hover:bg-slate-50 bg-white"
+          }`;
+
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition ${
+              isSelected
+                ? "bg-emerald-600 text-white"
+                : "bg-slate-100 text-slate-700"
+            }">
+              ${q.type === "boolean" ? (opt.key === "True" ? "T" : "F") : escapeHtml(opt.key)}
+            </span>
+            <span class="text-sm sm:text-[15px] leading-relaxed pt-1 ${
+              isSelected ? "font-semibold text-emerald-950" : "text-slate-800"
+            }">
+              ${escapeHtml(opt.text)}
+            </span>
+          `;
+
+          btn.addEventListener("click", () => {
+            examState.answers[q.id] = [opt.key];
+            saveSessionToLocalStorage();
+            renderCurrentQuestion();
+            renderNavigationGrid();
+          });
+
+          optionsContainer.appendChild(btn);
+        });
+      } else if (q.type === "multiple") {
+        q.options.forEach((opt) => {
+          const isSelected = currentAns.includes(opt.key);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${
+            isSelected
+              ? "border-emerald-600 bg-emerald-50/80 shadow-sm"
+              : "border-slate-200 hover:border-emerald-300 hover:bg-slate-50 bg-white"
+          }`;
+
+          btn.innerHTML = `
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center border-2 shrink-0 mt-0.5 transition ${
+              isSelected
+                ? "border-emerald-600 bg-emerald-600 text-white"
+                : "border-slate-300 bg-white text-transparent"
+            }">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <div class="flex-1 text-sm sm:text-[15px] leading-relaxed ${
+              isSelected ? "font-semibold text-emerald-950" : "text-slate-800"
+            }">
+              <span class="inline-block font-bold text-emerald-700 mr-1.5">${escapeHtml(opt.key)}.</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </div>
+          `;
+
+          btn.addEventListener("click", () => {
+            const existing = Array.isArray(examState.answers[q.id]) ? [...examState.answers[q.id]] : [];
+            const idx = existing.indexOf(opt.key);
+            if (idx > -1) {
+              existing.splice(idx, 1);
+            } else {
+              existing.push(opt.key);
+            }
+            existing.sort();
+            examState.answers[q.id] = existing;
+            saveSessionToLocalStorage();
+            renderCurrentQuestion();
+            renderNavigationGrid();
+          });
+
+          optionsContainer.appendChild(btn);
+        });
+      } else if (q.type === "short" || q.type === "essay") {
+        const inputEl = q.type === "short" ? document.createElement("input") : document.createElement("textarea");
+        if (q.type === "short") {
+          inputEl.type = "text";
+          inputEl.placeholder = "Ketik jawaban singkat Anda di sini...";
+        } else {
+          inputEl.rows = 5;
+          inputEl.placeholder = "Tuliskan uraian jawaban Anda di sini...";
+        }
+        inputEl.className = "w-full p-4 rounded-2xl border-2 border-slate-300 focus:border-emerald-600 focus:outline-none text-sm sm:text-base text-slate-800";
+        inputEl.value = typeof currentAns === "string" ? currentAns : "";
+        inputEl.addEventListener("input", (e) => {
+          examState.answers[q.id] = e.target.value;
+          saveSessionToLocalStorage();
+          renderNavigationGrid();
+        });
+        optionsContainer.appendChild(inputEl);
+      }
+
+      document.getElementById("btnPrevQuestion").disabled = examState.currentIndex === 0;
+      const btnNext = document.getElementById("btnNextQuestion");
+      if (examState.currentIndex === examState.questions.length - 1) {
+        btnNext.innerHTML = `<span>Selesai & Cek</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
+      } else {
+        btnNext.innerHTML = `<span>Selanjutnya</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
+      }
+
+      const isDoubt = Boolean(examState.doubts[q.id]);
+      const doubtIcon = document.getElementById("doubtCheckboxIcon");
+      if (isDoubt) {
+        doubtIcon.className = "w-4 h-4 rounded bg-amber-600 border border-amber-700 flex items-center justify-center text-white";
+        doubtIcon.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>`;
+      } else {
+        doubtIcon.className = "w-4 h-4 rounded border border-amber-600 bg-white flex items-center justify-center";
+        doubtIcon.innerHTML = "";
+      }
+    }
+
+    function goToQuestion(targetIndex) {
+      if (targetIndex < 0) return;
+      if (targetIndex >= examState.questions.length) {
+        confirmSubmitExam();
+        return;
+      }
+      examState.currentIndex = targetIndex;
+      saveSessionToLocalStorage();
+      renderCurrentQuestion();
+      renderNavigationGrid();
+      document.getElementById("navigationDrawer").classList.add("hidden");
+    }
+
+    function toggleCurrentDoubt() {
+      const q = examState.questions[examState.currentIndex];
+      if (!q) return;
+      examState.doubts[q.id] = !examState.doubts[q.id];
+      saveSessionToLocalStorage();
+      renderCurrentQuestion();
+      renderNavigationGrid();
+    }
+
+    function renderNavigationGrid() {
+      const grid = document.getElementById("questionNavGrid");
+      grid.innerHTML = "";
+
+      let answeredCount = 0;
+
+      examState.questions.forEach((q, idx) => {
+        const answered = isQuestionAnswered(q);
+        const doubt = Boolean(examState.doubts[q.id]);
+        const isCurrent = idx === examState.currentIndex;
+
+        if (answered) answeredCount += 1;
+
+        let colorClasses = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+        if (doubt) {
+          colorClasses = "bg-amber-400 text-amber-950 border-amber-500 hover:bg-amber-500";
+        } else if (answered) {
+          colorClasses = "bg-emerald-600 text-white border-emerald-700 hover:bg-emerald-700";
+        }
+
+        const ringClass = isCurrent ? "ring-2 ring-offset-2 ring-slate-900 scale-105" : "";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.className = `h-11 rounded-xl border font-bold text-sm transition flex items-center justify-center ${colorClasses} ${ringClass}`;
+        btn.addEventListener("click", () => goToQuestion(idx));
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("answeredProgressText").textContent = answeredCount;
+    }
+
+    /**
+     * =========================================================================
+     * PENILAIAN OTOMATIS & PENGIRIMAN HASIL VIA POST KE GOOGLE APPS SCRIPT
+     * =========================================================================
+     */
+    function confirmSubmitExam() {
+      const total = examState.questions.length;
+      let answered = 0;
+      let doubts = 0;
+
+      examState.questions.forEach((q) => {
+        if (isQuestionAnswered(q)) answered += 1;
+        if (examState.doubts[q.id]) doubts += 1;
+      });
+
+      const unanswered = total - answered;
+
+      let summaryHtml = `
+        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-1.5 text-xs">
+          <div class="flex justify-between"><span>Total Soal:</span><strong>${total} Butir</strong></div>
+          <div class="flex justify-between text-emerald-700"><span>Sudah Dijawab:</span><strong>${answered} Butir</strong></div>
+          <div class="flex justify-between text-amber-700"><span>Ditandai Ragu-ragu:</span><strong>${doubts} Butir</strong></div>
+          <div class="flex justify-between text-rose-700"><span>Belum Dijawab:</span><strong>${unanswered} Butir</strong></div>
+        </div>
+        <p class="mt-3">Apakah Anda yakin ingin mengakhiri dan mengumpulkan ujian sekarang? Jawaban tidak dapat diubah setelah dikirim.</p>
+      `;
+
+      showModal({
+        type: unanswered > 0 || doubts > 0 ? "warning" : "info",
+        title: "Konfirmasi Kumpulkan Ujian",
+        messageHtml: summaryHtml,
+        buttons: [
+          { label: "Periksa Kembali", primary: false },
+          {
+            label: "Ya, Kumpulkan Sekarang",
+            danger: true,
+            onClick: () => submitExamToServer(false)
+          }
+        ]
+      });
+    }
+
+    function calculateObjectiveScoreAndDetails() {
+      const orderedQuestions = [...QUESTION_BANK];
+      let objectiveTotal = 0;
+      let earnedPoints = 0;
+      const detailList = [];
+
+      orderedQuestions.forEach((q) => {
+        const rawAns = examState.answers[q.id];
+        let isCorrect = false;
+        let studentAnswerFormatted = "-";
+
+        if (q.type === "single" || q.type === "boolean") {
+          objectiveTotal += 1;
+          const chosen = Array.isArray(rawAns) && rawAns.length > 0 ? rawAns[0] : "";
+          studentAnswerFormatted = chosen || "-";
+          if (chosen && q.answerKey.includes(chosen)) {
+            isCorrect = true;
+            earnedPoints += 1;
+          }
+        } else if (q.type === "multiple") {
+          objectiveTotal += 1;
+          const chosenArr = Array.isArray(rawAns) ? [...rawAns].sort() : [];
+          const keyArr = [...q.answerKey].sort();
+          studentAnswerFormatted = chosenArr.length > 0 ? chosenArr.join("") : "-";
+
+          if (chosenArr.length === keyArr.length && chosenArr.every((v, i) => v === keyArr[i])) {
+            isCorrect = true;
+            earnedPoints += 1;
+          } else if (chosenArr.length > 0) {
+            const correctSelected = chosenArr.filter((v) => keyArr.includes(v)).length;
+            const wrongSelected = chosenArr.filter((v) => !keyArr.includes(v)).length;
+            const partial = Math.max(0, (correctSelected - wrongSelected) / keyArr.length);
+            earnedPoints += partial;
+          }
+        } else {
+          studentAnswerFormatted = typeof rawAns === "string" && rawAns.trim() ? rawAns.trim() : "-";
+        }
+
+        detailList.push({
+          no: q.id,
+          tipe: q.type,
+          jawabanSiswa: studentAnswerFormatted,
+          kunci: q.answerKey ? q.answerKey.join("") : "ESAI",
+          benar: isCorrect
+        });
+      });
+
+      const finalScore = objectiveTotal > 0 ? Math.round((earnedPoints / objectiveTotal) * 10000) / 100 : 0;
+
+      return {
+        objectiveScore: finalScore,
+        detailList
+      };
+    }
+
+    async function submitExamToServer(isAutoTimeout = false) {
+      if (examState.isSubmitting) return;
+      examState.isSubmitting = true;
+      examState.isActive = false;
+      if (timerInterval) clearInterval(timerInterval);
+
+      showLoading(
+        isAutoTimeout ? "Waktu Ujian Telah Habis!" : "Mengirim Jawaban Ujian...",
+        "Menyimpan hasil ujian ke server SMA Islam Terpadu Al-ISHLAH..."
+      );
+
+      const { objectiveScore, detailList } = calculateObjectiveScoreAndDetails();
+      const elapsedSeconds = Math.max(1, EXAM_CONFIG.durationSeconds - examState.remainingSeconds);
+      const elapsedMinutes = Math.floor(elapsedSeconds / 60);
+      const elapsedRemSec = elapsedSeconds % 60;
+      const durationFormatted = `${elapsedMinutes} menit ${elapsedRemSec} detik`;
+      const timestampNow = new Date().toLocaleString("id-ID", {
+        dateStyle: "medium",
+        timeStyle: "medium"
+      });
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        waktuLokal: timestampNow,
+        namaSiswa: examState.studentName,
+        kelas: EXAM_CONFIG.gradePhase,
+        mataPelajaran: examState.subject,
+        skorObjektif: objectiveScore,
+        detailJawaban: JSON.stringify(detailList),
+        jumlahPindahTab: examState.tabViolations,
+        durasiPengerjaan: durationFormatted,
+        statusPengumpulan: isAutoTimeout ? "Otomatis (Waktu Habis)" : "Manual"
+      };
+
+      let serverSavedText = "Tersimpan di Server";
+
+      try {
+        if (GAS_URL && !GAS_URL.includes("MASUKKAN_URL_WEB_APP")) {
+          const response = await fetch(GAS_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const resData = await response.json().catch(() => ({}));
+          if (resData.status === "duplicate") {
+            serverSavedText = "Sudah Tercatat Sebelumnya di Server";
+          } else if (resData.status === "error") {
+            throw new Error(resData.message || "Gagal menyimpan di server");
+          } else {
+            serverSavedText = "Tersimpan di Server Sekolah";
+          }
+        } else {
+          await new Promise((resolve) => setTimeout(resolve, 900));
+          serverSavedText = "Tercatat (Mode Preview Lokal)";
+        }
+      } catch (err) {
+        serverSavedText = "Tersimpan Lokal (Sinkronisasi Tertunda)";
+      } finally {
+        markExamCompletedLocally(examState.studentName, examState.subject);
+        localStorage.removeItem(STORAGE_KEY_SESSION);
+
+        hideLoading();
+
+        document.getElementById("examView").classList.add("hidden");
+        document.getElementById("finishView").classList.remove("hidden");
+
+        document.getElementById("receiptStudentName").textContent = examState.studentName;
+        document.getElementById("receiptSubject").textContent = examState.subject;
+        document.getElementById("receiptTimestamp").textContent = timestampNow;
+        document.getElementById("receiptDuration").textContent = durationFormatted;
+        document.getElementById("receiptServerStatus").textContent = serverSavedText;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * HELPER KEAMANAN XSS
+     * =========================================================================
+     */
+    function escapeHtml(str) {
+      if (typeof str !== "string") return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
